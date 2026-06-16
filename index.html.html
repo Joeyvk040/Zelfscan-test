@@ -1,0 +1,1394 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DigiWijs Hub — Fontys Bedrijfskunde</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.4.0/dist/tabler-icons.min.css">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --pk: #E5007D;
+    --pk-light: #FFF0F5;
+    --pk-hover: #B30062;
+    --text: #000000;
+    --text-secondary: #2D2D2D;
+    --text-muted: #767676;
+    --border: #DCDCDC;
+    --border-hover: #E5007D;
+    --bg: #ffffff;
+    --bg-secondary: #F4F4F4;
+    --radius-sm: 0px;
+    --radius-md: 4px;
+    --radius-lg: 8px;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    color: var(--text);
+    background: #EBEBEB;
+    font-size: 15px;
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  .app-wrapper {
+    max-width: 900px;
+    margin: 0 auto;
+    background: var(--bg);
+    min-height: 100vh;
+    border-left: 1px solid var(--border);
+    border-right: 1px solid var(--border);
+  }
+
+  .container {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 0 28px;
+  }
+
+  /* ── HEADER ── */
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: #fff;
+    border-bottom: 2px solid var(--pk);
+  }
+
+  .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 28px;
+    flex-wrap: wrap;
+    gap: 0;
+    min-height: 58px;
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    padding: 12px 0;
+  }
+
+  .logo-icon {
+    width: 32px;
+    height: 32px;
+    background: var(--pk);
+    border-radius: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 17px;
+    flex-shrink: 0;
+  }
+
+  .logo-text {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text);
+    letter-spacing: -.01em;
+  }
+
+  .logo-text span { color: var(--pk); }
+
+  nav {
+    display: flex;
+    height: 100%;
+    align-items: stretch;
+    flex-wrap: wrap;
+  }
+
+  .nav-btn {
+    background: none;
+    border: none;
+    border-bottom: 3px solid transparent;
+    margin-bottom: -2px;
+    cursor: pointer;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    padding: 0 14px;
+    color: var(--text-muted);
+    transition: color 0.15s, border-color 0.15s;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    min-height: 58px;
+  }
+
+  .nav-btn i { font-size: 15px; }
+  .nav-btn:hover { color: var(--pk); }
+  .nav-btn.active { color: var(--pk); border-bottom-color: var(--pk); font-weight: 600; }
+
+  /* ── SECTIONS ── */
+  .section { display: none; padding: 2.5rem 0 4rem; }
+  .section.visible { display: block; }
+
+  /* ── HERO ── */
+  .hero {
+    background: var(--bg-secondary);
+    border-radius: var(--radius-lg);
+    padding: 3.5rem 2.5rem;
+    margin-bottom: 2rem;
+    border-left: 6px solid var(--pk);
+    border-top: 1px solid var(--border);
+    border-right: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    background: var(--pk);
+    color: #fff;
+    border-radius: var(--radius-sm);
+    padding: 3px 10px;
+    margin-bottom: 16px;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+  }
+
+  .tag-outline {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    background: transparent;
+    color: var(--pk);
+    border: 1.5px solid var(--pk);
+    border-radius: var(--radius-sm);
+    padding: 3px 10px;
+    margin-bottom: 16px;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+  }
+
+  .hero h1 {
+    font-size: 30px;
+    font-weight: 600;
+    color: var(--text);
+    line-height: 1.2;
+    margin-bottom: 14px;
+  }
+
+  .hero p {
+    font-size: 15px;
+    color: var(--text-secondary);
+    max-width: 520px;
+    margin-bottom: 26px;
+    line-height: 1.75;
+  }
+
+  .hero-btns { display: flex; gap: 10px; flex-wrap: wrap; }
+
+  .btn-primary {
+    background: var(--pk);
+    color: #fff;
+    border: none;
+    border-radius: var(--radius-sm);
+    padding: 11px 24px;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.18s;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    letter-spacing: .01em;
+  }
+
+  .btn-primary:hover { background: var(--pk-hover); }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--pk);
+    border: 2px solid var(--pk);
+    border-radius: var(--radius-sm);
+    padding: 9px 22px;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.18s;
+  }
+
+  .btn-outline:hover { background: var(--pk-light); }
+
+  /* ── HERO CARDS ── */
+  .hero-cards { display: flex; gap: 16px; margin-bottom: 2rem; flex-wrap: wrap; }
+
+  .hero-card {
+    flex: 1;
+    min-width: 220px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    border-top: 3px solid var(--pk);
+    padding: 1.75rem 1.5rem;
+    cursor: pointer;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    transition: border-color 0.18s, background 0.15s;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+  }
+
+  .hero-card:hover { background: var(--pk-light); border-color: var(--pk); }
+
+  .hc-icon { font-size: 28px; color: var(--pk); }
+  .hc-title { font-size: 16px; font-weight: 600; color: var(--text); }
+  .hc-desc { font-size: 13px; color: var(--text-muted); line-height: 1.6; }
+  .hc-cta { font-size: 13px; font-weight: 600; color: var(--pk); margin-top: 4px; display: flex; align-items: center; gap: 4px; }
+
+  /* ── VALUES ── */
+  .values-card {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 1.25rem 1.5rem;
+    margin-bottom: 2rem;
+  }
+
+  .values-label {
+    font-size: 10.5px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .12em;
+    color: var(--text-muted);
+    margin-bottom: 14px;
+  }
+
+  .values-chips { display: flex; gap: 10px; flex-wrap: wrap; }
+
+  .value-chip {
+    border: 1.5px solid var(--pk);
+    border-radius: var(--radius-sm);
+    padding: 6px 14px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--pk);
+    background: var(--pk-light);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .value-chip i { font-size: 15px; }
+
+  /* ── SECTION HEADER ── */
+  .section-header { margin-bottom: 2rem; }
+
+  .section-header h2 {
+    font-size: 22px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: var(--text);
+  }
+
+  .section-header p { font-size: 14px; color: var(--text-muted); line-height: 1.65; }
+
+  /* ── PROGRESS ── */
+  .progress-card {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--pk);
+    border-radius: var(--radius-md);
+    padding: 1.25rem 1.5rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .progress-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+  .progress-title { font-size: 14px; font-weight: 600; color: var(--text); }
+  .progress-count { font-size: 13px; font-weight: 600; color: var(--pk); }
+
+  .progress-track {
+    background: #E0E0E0;
+    border-radius: 999px;
+    height: 8px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: var(--pk);
+    border-radius: 999px;
+    transition: width 0.4s cubic-bezier(.4,0,.2,1);
+    width: 0%;
+  }
+
+  /* ── CHECKLIST ── */
+  .check-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 18px 20px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border);
+    margin-bottom: 10px;
+    cursor: pointer;
+    transition: border-color 0.15s, background 0.15s;
+    background: var(--bg);
+    width: 100%;
+    text-align: left;
+  }
+
+  .check-item:hover { border-color: var(--pk); background: var(--pk-light); }
+  .check-item.checked { border-color: var(--pk); background: var(--pk-light); border-left: 4px solid var(--pk); }
+
+  .check-item input[type="checkbox"] {
+    accent-color: var(--pk);
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    margin-top: 3px;
+    cursor: pointer;
+  }
+
+  .check-item-content { flex: 1; }
+
+  .check-item-header {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin-bottom: 5px;
+  }
+
+  .check-item-header i { font-size: 17px; color: var(--pk); }
+  .check-num { font-size: 11px; font-weight: 600; color: var(--pk); text-transform: uppercase; letter-spacing: .06em; }
+
+  .check-title {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text);
+    line-height: 1.4;
+    margin-bottom: 5px;
+  }
+
+  .check-item.checked .check-title { color: var(--text-secondary); }
+
+  .check-desc {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.6;
+  }
+
+  /* ── ACCORDION ── */
+  .accordion-item {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    margin-bottom: 10px;
+    overflow: hidden;
+  }
+
+  .accordion-btn {
+    width: 100%;
+    text-align: left;
+    background: var(--bg);
+    border: none;
+    padding: 18px 20px;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: var(--text);
+    transition: background 0.15s, color 0.15s;
+  }
+
+  .accordion-btn:hover { background: var(--pk-light); }
+  .accordion-btn.open { color: var(--pk); background: var(--pk-light); border-left: 4px solid var(--pk); }
+
+  .accordion-left { display: flex; align-items: center; gap: 10px; }
+  .accordion-left i { font-size: 18px; color: var(--pk); flex-shrink: 0; }
+
+  .accordion-chevron { font-size: 18px; color: var(--pk); transition: transform 0.25s; flex-shrink: 0; }
+  .accordion-btn.open .accordion-chevron { transform: rotate(180deg); }
+
+  .accordion-body { max-height: 0; overflow: hidden; transition: max-height 0.35s cubic-bezier(.4,0,.2,1); }
+  .accordion-body.open { max-height: 400px; }
+
+  .accordion-inner {
+    padding: 16px 20px 20px;
+    font-size: 14px;
+    line-height: 1.8;
+    color: var(--text-secondary);
+    background: var(--bg-secondary);
+    border-top: 1px solid var(--border);
+  }
+
+  /* ── SAFETY ── */
+  .warning-banner {
+    background: var(--pk-light);
+    border: 1px solid #F9B8D4;
+    border-left: 6px solid var(--pk);
+    border-radius: 0 var(--radius-md) var(--radius-md) 0;
+    padding: 18px 22px;
+    margin-bottom: 2rem;
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+  }
+
+  .warning-banner i { font-size: 22px; color: var(--pk); flex-shrink: 0; margin-top: 2px; }
+  .warning-title { font-size: 14px; font-weight: 600; color: var(--text); margin-bottom: 4px; }
+  .warning-text { font-size: 14px; color: var(--text-secondary); line-height: 1.65; }
+  .warning-text strong { color: var(--pk); }
+
+  .grid-2x2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 2rem; }
+
+  .restrict-card {
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--pk);
+    border-radius: var(--radius-md);
+    padding: 1.25rem 1.25rem 1.5rem;
+    background: var(--bg);
+  }
+
+  .restrict-icon { font-size: 26px; color: var(--pk); margin-bottom: 10px; display: block; }
+  .restrict-title { font-size: 14px; font-weight: 600; margin-bottom: 6px; color: var(--text); }
+  .restrict-desc { font-size: 13px; color: var(--text-muted); line-height: 1.6; }
+
+  .links-title {
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--text);
+  }
+
+  .links-title i { font-size: 18px; color: var(--pk); }
+
+  .link-card {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 14px 18px;
+    background: var(--bg);
+    cursor: pointer;
+    text-decoration: none;
+    color: inherit;
+    transition: border-color 0.15s, background 0.15s;
+    margin-bottom: 10px;
+  }
+
+  .link-card:hover { border-color: var(--pk); background: var(--pk-light); }
+
+  .link-icon {
+    width: 40px;
+    height: 40px;
+    background: var(--pk-light);
+    border-radius: var(--radius-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 19px;
+    color: var(--pk);
+    border: 1px solid #F9B8D4;
+  }
+
+  .link-info { flex: 1; }
+  .link-title { font-size: 14px; font-weight: 600; color: var(--text); }
+  .link-sub { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+  .link-arrow { font-size: 17px; color: var(--pk); }
+
+  /* ── FOOTER ── */
+  footer {
+    border-top: 2px solid var(--pk);
+    padding: 22px 28px;
+    text-align: center;
+    font-size: 13px;
+    color: var(--text-muted);
+    background: var(--bg-secondary);
+  }
+
+  footer strong { color: var(--pk); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 600px) {
+    .header-inner { padding: 0 16px; }
+    .container { padding: 0 16px; }
+    footer { padding: 18px 16px; }
+    .hero { padding: 2rem 1.5rem; }
+    .hero h1 { font-size: 22px; }
+    .hero-cards { flex-direction: column; }
+    .grid-2x2 { grid-template-columns: 1fr; }
+    .nav-btn span { display: none; }
+    .nav-btn { padding: 0 10px; }
+    .vakken-grid { grid-template-columns: 1fr; }
+    .scan-scale { flex-wrap: wrap; }
+  }
+
+  /* ── SPRINTDOEL ── */
+  .sprintgoal {
+    background: var(--pk-light);
+    border: 1px solid #F9B8D4;
+    border-left: 6px solid var(--pk);
+    border-radius: 0 var(--radius-md) var(--radius-md) 0;
+    padding: 16px 20px;
+    margin-bottom: 2rem;
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+  }
+  .sprintgoal i { font-size: 20px; color: var(--pk); flex-shrink: 0; margin-top: 2px; }
+  .sprintgoal-label { font-size: 10.5px; font-weight: 600; text-transform: uppercase; letter-spacing: .12em; color: var(--pk); margin-bottom: 4px; }
+  .sprintgoal-text { font-size: 14px; color: var(--text-secondary); line-height: 1.65; }
+
+  /* ── VAKKEN GRID (Fontys-specifiek) ── */
+  .vakken-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 1rem; }
+
+  .vak-card {
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--pk);
+    border-radius: var(--radius-md);
+    padding: 1.1rem 1.25rem 1.25rem;
+    background: var(--bg);
+  }
+  .vak-head { display: flex; align-items: center; gap: 9px; margin-bottom: 8px; }
+  .vak-head i { font-size: 20px; color: var(--pk); flex-shrink: 0; }
+  .vak-title { font-size: 14.5px; font-weight: 600; color: var(--text); line-height: 1.3; }
+  .vak-desc { font-size: 13px; color: var(--text-muted); line-height: 1.6; }
+  .vak-tag {
+    display: inline-block; margin-top: 10px; font-size: 11px; font-weight: 600;
+    background: var(--pk-light); color: var(--pk); border: 1px solid #F9B8D4;
+    border-radius: var(--radius-sm); padding: 3px 9px;
+  }
+
+  /* ── POPCORNBREIN CARD ── */
+  .popcorn-card {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--pk);
+    border-radius: var(--radius-md);
+    padding: 1.4rem 1.6rem;
+    margin-bottom: 1.25rem;
+  }
+  .popcorn-head { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+  .popcorn-head i { font-size: 24px; color: var(--pk); }
+  .popcorn-head h3 { font-size: 17px; font-weight: 600; color: var(--text); }
+  .popcorn-card p { font-size: 14px; color: var(--text-secondary); line-height: 1.75; margin-bottom: 10px; }
+  .popcorn-card p:last-child { margin-bottom: 0; }
+  .popcorn-source { font-size: 12px; color: var(--text-muted); font-style: italic; }
+
+  /* ── DIALOOG / GESPREKSVRAGEN ── */
+  .dialoog-card {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    background: var(--bg);
+    padding: 1.1rem 1.4rem;
+    margin-bottom: 10px;
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+  }
+  .dialoog-num {
+    flex-shrink: 0; width: 28px; height: 28px;
+    background: var(--pk); color: #fff; border-radius: 999px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px; font-weight: 600;
+  }
+  .dialoog-q { font-size: 14px; color: var(--text); line-height: 1.6; font-weight: 500; }
+  .dialoog-hint { font-size: 12.5px; color: var(--text-muted); margin-top: 4px; line-height: 1.55; }
+
+  /* info row (planning dialoogsessies) */
+  .info-row { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 1.5rem; }
+  .info-tile {
+    flex: 1; min-width: 200px;
+    border: 1px solid var(--border); border-top: 3px solid var(--pk);
+    border-radius: var(--radius-md); background: var(--bg); padding: 1.1rem 1.25rem;
+  }
+  .info-tile i { font-size: 22px; color: var(--pk); margin-bottom: 8px; display: block; }
+  .info-tile .it-title { font-size: 14px; font-weight: 600; color: var(--text); margin-bottom: 5px; }
+  .info-tile .it-desc { font-size: 12.5px; color: var(--text-muted); line-height: 1.6; }
+
+  /* ── ZELFSCAN ── */
+  .scan-intro {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--pk);
+    border-radius: var(--radius-md);
+    padding: 1.1rem 1.4rem;
+    margin-bottom: 1.5rem;
+    font-size: 13.5px; color: var(--text-secondary); line-height: 1.7;
+  }
+  .scan-intro strong { color: var(--text); }
+
+  .scan-q {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    background: var(--bg);
+    padding: 1.1rem 1.4rem;
+    margin-bottom: 12px;
+  }
+  .scan-q-head { display: flex; gap: 10px; align-items: flex-start; margin-bottom: 12px; }
+  .scan-q-num { font-size: 11px; font-weight: 600; color: var(--pk); text-transform: uppercase; letter-spacing: .06em; flex-shrink: 0; }
+  .scan-q-text { font-size: 14.5px; font-weight: 500; color: var(--text); line-height: 1.5; }
+  .scan-q-dim { font-size: 11.5px; color: var(--text-muted); margin-top: 3px; }
+
+  .scan-scale { display: flex; gap: 8px; }
+  .scan-opt {
+    flex: 1; text-align: center; cursor: pointer;
+    border: 1.5px solid var(--border); border-radius: var(--radius-md);
+    padding: 9px 6px; font-size: 12px; font-weight: 500; color: var(--text-secondary);
+    background: var(--bg); transition: border-color .15s, background .15s, color .15s;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+  }
+  .scan-opt:hover { border-color: var(--pk); background: var(--pk-light); }
+  .scan-opt.selected { border-color: var(--pk); background: var(--pk); color: #fff; }
+  .scan-opt-score { display: block; font-size: 15px; font-weight: 600; margin-bottom: 1px; }
+
+  .scan-actions { display: flex; gap: 10px; align-items: center; margin-top: 1.25rem; flex-wrap: wrap; }
+  .scan-warn { font-size: 12.5px; color: var(--pk); font-weight: 500; }
+
+  /* ── ZELFSCAN RESULTAAT ── */
+  .scan-result { display: none; }
+  .scan-result.visible { display: block; }
+  .result-card {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border);
+    border-top: 4px solid var(--pk);
+    border-radius: var(--radius-md);
+    padding: 1.75rem 1.75rem 2rem;
+    margin-bottom: 1.5rem;
+    text-align: center;
+  }
+  .result-level { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .1em; color: var(--pk); margin-bottom: 6px; }
+  .result-score { font-size: 38px; font-weight: 600; color: var(--text); line-height: 1; margin-bottom: 4px; }
+  .result-score span { font-size: 18px; color: var(--text-muted); }
+  .result-headline { font-size: 17px; font-weight: 600; color: var(--text); margin: 10px 0 6px; }
+  .result-sub { font-size: 13.5px; color: var(--text-secondary); line-height: 1.65; max-width: 460px; margin: 0 auto; }
+
+  .dim-bars { margin-bottom: 1.5rem; }
+  .dim-bar { margin-bottom: 14px; }
+  .dim-bar-head { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 5px; }
+  .dim-bar-name { font-weight: 600; color: var(--text); }
+  .dim-bar-val { color: var(--pk); font-weight: 600; }
+  .dim-track { background: #E0E0E0; border-radius: 999px; height: 9px; overflow: hidden; }
+  .dim-fill { height: 100%; background: var(--pk); border-radius: 999px; transition: width .6s cubic-bezier(.4,0,.2,1); width: 0%; }
+
+  .result-tips { text-align: left; }
+  .result-tips .links-title { margin-top: 1.5rem; }
+  .tip-item {
+    display: flex; gap: 12px; align-items: flex-start;
+    border: 1px solid var(--border); border-radius: var(--radius-md);
+    padding: 13px 16px; margin-bottom: 10px; background: var(--bg);
+  }
+  .tip-item i { font-size: 18px; color: var(--pk); flex-shrink: 0; margin-top: 1px; }
+  .tip-item span { font-size: 13.5px; color: var(--text-secondary); line-height: 1.6; }
+
+  /* validatie-feedbackblok (US18) */
+  .validate-box {
+    border: 1px dashed var(--pk); border-radius: var(--radius-md);
+    background: var(--pk-light); padding: 1rem 1.25rem; margin-top: 1.5rem;
+    font-size: 13px; color: var(--text-secondary); line-height: 1.6;
+    display: flex; gap: 12px; align-items: flex-start;
+  }
+  .validate-box i { font-size: 18px; color: var(--pk); flex-shrink: 0; margin-top: 1px; }
+  .validate-box strong { color: var(--text); }
+
+  .btn-ghost {
+    background: transparent; color: var(--text-muted); border: 1px solid var(--border);
+    border-radius: var(--radius-sm); padding: 9px 18px;
+    font-family: 'Plus Jakarta Sans', sans-serif; font-size: 13px; font-weight: 600;
+    cursor: pointer; transition: border-color .15s, color .15s;
+  }
+  .btn-ghost:hover { border-color: var(--pk); color: var(--pk); }
+
+  .subhead {
+    font-size: 15px; font-weight: 600; color: var(--text);
+    margin: 2rem 0 1rem; display: flex; align-items: center; gap: 8px;
+  }
+  .subhead i { color: var(--pk); font-size: 18px; }
+</style>
+</head>
+<body>
+
+<div class="app-wrapper">
+
+  <!-- HEADER -->
+  <header>
+    <div class="header-inner">
+      <a class="logo" href="#">
+        <div class="logo-icon"><i class="ti ti-brain"></i></div>
+        <span class="logo-text">DigiWijs <span>Hub</span></span>
+      </a>
+      <nav aria-label="Hoofdnavigatie">
+        <button class="nav-btn active" onclick="showSection('home', this)">
+          <i class="ti ti-home"></i><span>Home</span>
+        </button>
+        <button class="nav-btn" onclick="showSection('studenten', this)">
+          <i class="ti ti-school"></i><span>Studenten</span>
+        </button>
+        <button class="nav-btn" onclick="showSection('docenten', this)">
+          <i class="ti ti-chalkboard"></i><span>Docenten</span>
+        </button>
+        <button class="nav-btn" onclick="showSection('zelfscan', this)">
+          <i class="ti ti-clipboard-check"></i><span>Zelfscan</span>
+        </button>
+        <button class="nav-btn" onclick="showSection('ethiek', this)">
+          <i class="ti ti-scale"></i><span>Ethiek</span>
+        </button>
+        <button class="nav-btn" onclick="showSection('veiligheid', this)">
+          <i class="ti ti-shield-lock"></i><span>Veiligheid</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ═══════════════════════ HOME ═══════════════════════ -->
+  <div id="home" class="section visible">
+    <div class="container">
+
+      <div class="hero">
+        <div class="tag">Fontys Bedrijfskunde · Project Digitaal Wijs Werken</div>
+        <h1>Bewust, veilig en effectief<br>omgaan met AI.</h1>
+        <p>De DigiWijs Hub helpt studenten en docenten <strong>Bedrijfskunde</strong> om AI verantwoord in te zetten binnen de eigen vakken — van marktonderzoek en bedrijfsprocessen tot stage en adviesrapport. Niet algemeen, maar concreet voor onze opleiding.</p>
+        <div class="hero-btns">
+          <button class="btn-primary" onclick="showSection('zelfscan', document.querySelectorAll('.nav-btn')[3])">
+            Doe de zelfscan <i class="ti ti-arrow-right" style="font-size:14px;"></i>
+          </button>
+          <button class="btn-outline" onclick="showSection('studenten', document.querySelectorAll('.nav-btn')[1])">
+            Voor studenten
+          </button>
+        </div>
+      </div>
+
+      <div class="sprintgoal">
+        <i class="ti ti-target-arrow"></i>
+        <div>
+          <div class="sprintgoal-label">Sprintdoel — Sprint 1</div>
+          <div class="sprintgoal-text">Een werkend prototype van de DigiWijs Hub neerzetten dat AI-geletterdheid, digitale veiligheid en digitale wijsheid <strong>concreet en Fontys-Bedrijfskunde-specifiek</strong> maakt voor studenten én docenten — inclusief een toetsbare zelfscan en een aanpak voor ethiekdialoog, zodat we de richting kunnen valideren bij echte gebruikers (Guul, Dries &amp; Carli).</div>
+        </div>
+      </div>
+
+      <div class="hero-cards">
+        <button class="hero-card" onclick="showSection('studenten', document.querySelectorAll('.nav-btn')[1])">
+          <div class="hc-icon"><i class="ti ti-user-graduate"></i></div>
+          <div class="hc-title">Voor Studenten</div>
+          <div class="hc-desc">5 bedrijfskundige richtlijnen voor verantwoord AI-gebruik — van stagebedrijf tot adviesrapport.</div>
+          <div class="hc-cta">Bekijk richtlijnen <i class="ti ti-arrow-right" style="font-size:13px;"></i></div>
+        </button>
+        <button class="hero-card" onclick="showSection('docenten', document.querySelectorAll('.nav-btn')[2])">
+          <div class="hc-icon"><i class="ti ti-chalkboard-teacher"></i></div>
+          <div class="hc-title">Voor Docenten</div>
+          <div class="hc-desc">AI per Bedrijfskunde-vak, plus didactische aanpak om AI verantwoord te integreren.</div>
+          <div class="hc-cta">Bekijk aanpak <i class="ti ti-arrow-right" style="font-size:13px;"></i></div>
+        </button>
+        <button class="hero-card" onclick="showSection('zelfscan', document.querySelectorAll('.nav-btn')[3])">
+          <div class="hc-icon"><i class="ti ti-clipboard-check"></i></div>
+          <div class="hc-title">Zelfscan AI-geletterdheid</div>
+          <div class="hc-desc">Korte scan voor docenten: ontdek in 2 minuten waar je staat en waar je je kunt ontwikkelen.</div>
+          <div class="hc-cta">Start de scan <i class="ti ti-arrow-right" style="font-size:13px;"></i></div>
+        </button>
+        <button class="hero-card" onclick="showSection('ethiek', document.querySelectorAll('.nav-btn')[4])">
+          <div class="hc-icon"><i class="ti ti-scale"></i></div>
+          <div class="hc-title">Ethiek &amp; Dialoog</div>
+          <div class="hc-desc">Popcornbrein, kant-en-klare gespreksvragen en een ritme voor de halfjaarlijkse ethiekdialoog.</div>
+          <div class="hc-cta">Bekijk thema <i class="ti ti-arrow-right" style="font-size:13px;"></i></div>
+        </button>
+        <button class="hero-card" onclick="showSection('veiligheid', document.querySelectorAll('.nav-btn')[5])">
+          <div class="hc-icon"><i class="ti ti-shield-lock"></i></div>
+          <div class="hc-title">Veiligheid &amp; Privacy</div>
+          <div class="hc-desc">Invoerrestricties, AVG-vuistregels en praktische links voor digitale veiligheid.</div>
+          <div class="hc-cta">Bekijk richtlijnen <i class="ti ti-arrow-right" style="font-size:13px;"></i></div>
+        </button>
+      </div>
+
+      <div class="values-card">
+        <div class="values-label">Kernwaarden</div>
+        <div class="values-chips">
+          <div class="value-chip"><i class="ti ti-heart-handshake"></i> Gedrag — Verantwoord</div>
+          <div class="value-chip"><i class="ti ti-eye"></i> Bewustzijn — Kritisch</div>
+          <div class="value-chip"><i class="ti ti-star"></i> Kwaliteit — Hoog</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ═══════════════════════ STUDENTEN ═══════════════════════ -->
+  <div id="studenten" class="section">
+    <div class="container">
+
+      <div class="section-header">
+        <div class="tag-outline">Voor studenten</div>
+        <h2>5 Bedrijfskundige Richtlijnen voor Verantwoord AI-gebruik</h2>
+        <p>Specifiek afgestemd op stages, adviesrapporten, marktonderzoek en bedrijfsprocessen. Vink de richtlijnen af naarmate je ze toepast.</p>
+      </div>
+
+      <div class="progress-card">
+        <div class="progress-header">
+          <span class="progress-title">Jouw voortgang</span>
+          <span class="progress-count" id="progress-label">0 / 5 afgevinkt</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progress-bar"></div>
+        </div>
+      </div>
+
+      <div id="checklist">
+
+        <label class="check-item" id="ci-0">
+          <input type="checkbox" onchange="updateProgress()" aria-label="Bescherm bedrijfsgeheimen van je stagebedrijf">
+          <div class="check-item-content">
+            <div class="check-item-header">
+              <i class="ti ti-building-factory-2"></i>
+              <span class="check-num">Richtlijn 1</span>
+            </div>
+            <div class="check-title">Bescherm bedrijfsgeheimen van je (stage)bedrijf.</div>
+            <div class="check-desc">Voer nooit interne rapporten, financiële cijfers, klantdata of procesdata van je stagebedrijf of case-organisatie in bij openbare AI-modellen. Alles wat je invoert, wordt gebruikt om het model te trainen en schendt direct de geheimhoudingsverklaring (NDA).</div>
+          </div>
+        </label>
+
+        <label class="check-item" id="ci-1">
+          <input type="checkbox" onchange="updateProgress()" aria-label="AI als sparringpartner, jij als beslisser">
+          <div class="check-item-content">
+            <div class="check-item-header">
+              <i class="ti ti-chart-bar"></i>
+              <span class="check-num">Richtlijn 2</span>
+            </div>
+            <div class="check-title">AI als sparringpartner, jij als beslisser.</div>
+            <div class="check-desc">Gebruik AI om trends te ontdekken in marktonderzoek of om structuren op te zetten voor een SWOT-analyse of business case. Schrijf de uiteindelijke strategische adviezen en conclusies altijd zelf — een manager vertrouwt op jouw bedrijfskundige inzicht, niet op dat van een chatbot.</div>
+          </div>
+        </label>
+
+        <label class="check-item" id="ci-2">
+          <input type="checkbox" onchange="updateProgress()" aria-label="Valideer AI-analyse met harde bedrijfscijfers">
+          <div class="check-item-content">
+            <div class="check-item-header">
+              <i class="ti ti-calculator"></i>
+              <span class="check-num">Richtlijn 3</span>
+            </div>
+            <div class="check-title">Valideer AI-analyse met harde bedrijfscijfers.</div>
+            <div class="check-desc">AI is sterk in taal, maar berucht slecht in exacte bedrijfseconomische berekeningen en actuele wetgeving. Controleer gegenereerde KPI's, formules (zoals in Power BI of Celonis) en marktcijfers altijd handmatig met officiële databronnen zoals het CBS of de KvK.</div>
+          </div>
+        </label>
+
+        <label class="check-item" id="ci-3">
+          <input type="checkbox" onchange="updateProgress()" aria-label="Transparantie in bedrijfsrapportages">
+          <div class="check-item-content">
+            <div class="check-item-header">
+              <i class="ti ti-file-description"></i>
+              <span class="check-num">Richtlijn 4</span>
+            </div>
+            <div class="check-title">Transparantie in bedrijfsrapportages.</div>
+            <div class="check-desc">Neem in de verantwoording van je projectplannen en adviesrapporten een vaste 'AI-paragraaf' op. Specificeer exact welke AI-tools zijn ingezet (bijv. voor procesoptimalisatie of tekstredactie) om de professionele integriteit van je onderzoek te waarborgen.</div>
+          </div>
+        </label>
+
+        <label class="check-item" id="ci-4">
+          <input type="checkbox" onchange="updateProgress()" aria-label="Bewaak de menselijke factor in bedrijfsprocessen">
+          <div class="check-item-content">
+            <div class="check-item-header">
+              <i class="ti ti-users"></i>
+              <span class="check-num">Richtlijn 5</span>
+            </div>
+            <div class="check-title">Bewaak de menselijke factor in bedrijfsprocessen.</div>
+            <div class="check-desc">AI kijkt puur naar historische data, maar een bedrijfskundige kijkt naar organisatie, gedrag en cultuur. Gebruik AI voor efficiëntie, maar weeg altijd handmatig af wat de impact van een AI-advies is op de medewerkers, de organisatiekwaliteit en de ethiek binnen het bedrijf.</div>
+          </div>
+        </label>
+
+      </div>
+
+      <div class="subhead"><i class="ti ti-brain"></i> Let op je "popcornbrein"</div>
+      <div class="popcorn-card">
+        <div class="popcorn-head"><i class="ti ti-bolt"></i><h3>Wat overmatig AI- en schermgebruik met je concentratie doet</h3></div>
+        <p>"Popcornbrein" beschrijft hoe je brein door constante, snelle prikkels (chatten, scrollen, direct een AI-antwoord) gewend raakt aan onmiddellijke beloning. Lange teksten lezen, een case echt doordenken of geconcentreerd schrijven gaat daardoor moeizamer — terwijl dat juist de kern is van bedrijfskundig denken.</p>
+        <p>AI maakt het verleidelijk om de denkstap over te slaan. Gebruik het bewust: laat AI je op weg helpen, maar maak de analyse, de afweging en de conclusie zélf. Plan blokken zonder schermprikkels in en lees bronnen volledig — dat traint precies wat AI niet voor je kan doen.</p>
+        <p class="popcorn-source">Term geïntroduceerd door onderzoeker David Levy (2011).</p>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ═══════════════════════ DOCENTEN ═══════════════════════ -->
+  <div id="docenten" class="section">
+    <div class="container">
+
+      <div class="section-header">
+        <div class="tag-outline">Voor docenten</div>
+        <h2>AI Integreren in het Bedrijfskunde-curriculum</h2>
+        <p>Concreet per vak: waar AI binnen Fontys Bedrijfskunde echt waarde toevoegt — en waar je als docent scherp op moet blijven. Daaronder de didactische aanpak.</p>
+      </div>
+
+      <div class="subhead"><i class="ti ti-books"></i> AI per Bedrijfskunde-vak</div>
+      <div class="vakken-grid">
+        <div class="vak-card">
+          <div class="vak-head"><i class="ti ti-chart-dots"></i><div class="vak-title">Marktonderzoek &amp; Onderzoeksmethoden</div></div>
+          <div class="vak-desc">AI helpt bij het opzetten van enquêtes, het samenvatten van literatuur en het clusteren van open antwoorden. Laat studenten bronnen en cijfers altijd zelf verifiëren — AI verzint regelmatig data.</div>
+          <span class="vak-tag">Inzet: verkennen &amp; structureren</span>
+        </div>
+        <div class="vak-card">
+          <div class="vak-head"><i class="ti ti-refresh"></i><div class="vak-title">Bedrijfsprocessen &amp; Lean</div></div>
+          <div class="vak-desc">Process mining en tools als Celonis maken knelpunten zichtbaar. Maar de afweging over mensen, gedrag en cultuur in een proces blijft mensenwerk — dat hoort in de beoordeling terug te komen.</div>
+          <span class="vak-tag">Inzet: analyse, mens beslist</span>
+        </div>
+        <div class="vak-card">
+          <div class="vak-head"><i class="ti ti-calculator"></i><div class="vak-title">Financieel Management</div></div>
+          <div class="vak-desc">AI is sterk in taal, zwak in exacte berekeningen en actuele wetgeving. Laat studenten KPI's en formules handmatig controleren met officiële bronnen zoals CBS en KvK.</div>
+          <span class="vak-tag">Inzet: alleen na controle</span>
+        </div>
+        <div class="vak-card">
+          <div class="vak-head"><i class="ti ti-sitemap"></i><div class="vak-title">Organisatie &amp; Verandermanagement</div></div>
+          <div class="vak-desc">Goed bruikbaar om scenario's en interventies te verkennen of een veranderaanpak te structureren. De vertaling naar déze organisatie en haar belanghebbenden moet de student zelf onderbouwen.</div>
+          <span class="vak-tag">Inzet: scenario's verkennen</span>
+        </div>
+        <div class="vak-card">
+          <div class="vak-head"><i class="ti ti-chart-histogram"></i><div class="vak-title">Data-analyse &amp; Business Intelligence</div></div>
+          <div class="vak-desc">Handig om Power BI-formules (DAX) uit te leggen of dashboards op te zetten. Leer studenten prompts kritisch te toetsen en de logica achter een visualisatie te begrijpen.</div>
+          <span class="vak-tag">Inzet: leren &amp; versnellen</span>
+        </div>
+        <div class="vak-card">
+          <div class="vak-head"><i class="ti ti-bulb"></i><div class="vak-title">Strategisch Management &amp; Advies</div></div>
+          <div class="vak-desc">Prima om een SWOT of business case te structureren of tegenargumenten te genereren. Het strategische advies en de eindconclusie schrijft de student zelf — daar zit de bedrijfskundige waarde.</div>
+          <span class="vak-tag">Inzet: sparren, zelf concluderen</span>
+        </div>
+      </div>
+
+      <div class="subhead"><i class="ti ti-chalkboard"></i> Didactische aanpak</div>
+      <div id="accordion">
+
+        <div class="accordion-item">
+          <button class="accordion-btn" onclick="toggleAcc(0)" aria-expanded="false">
+            <span class="accordion-left">
+              <i class="ti ti-progress"></i>Beoordeel de bedrijfskundige logica (Proces &gt; Product)
+            </span>
+            <i class="ti ti-chevron-down accordion-chevron"></i>
+          </button>
+          <div class="accordion-body">
+            <div class="accordion-inner">Richt de beoordeling op de verantwoording van keuzes. Laat studenten mondeling verdedigen <em>waarom</em> ze voor een bepaalde procesverbetering hebben gekozen. Een AI kan een advies genereren, maar de student moet bewijzen dat het organisatiekundig haalbaar is. Beoordeel dus het redeneerproces en de onderbouwing — niet alleen het eindproduct.</div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <button class="accordion-btn" onclick="toggleAcc(1)" aria-expanded="false">
+            <span class="accordion-left">
+              <i class="ti ti-tool"></i>Simuleer AI-gebruik in de beroepspraktijk
+            </span>
+            <i class="ti ti-chevron-down accordion-chevron"></i>
+          </button>
+          <div class="accordion-body">
+            <div class="accordion-inner">Verbied AI niet, maar behandel het als een moderne bedrijfstool. Leer studenten hoe ze prompts schrijven om bijvoorbeeld marktonderzoek samen te vatten of hoe ze AI-output kritisch kunnen auditen op kwaliteit — net zoals een manager dat later in het bedrijfsleven doet. Zo ontwikkelen ze professionele AI-competenties in een veilige leeromgeving.</div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <button class="accordion-btn" onclick="toggleAcc(2)" aria-expanded="false">
+            <span class="accordion-left">
+              <i class="ti ti-user-shield"></i>Privacybewustzijn bij bedrijfscases
+            </span>
+            <i class="ti ti-chevron-down accordion-chevron"></i>
+          </button>
+          <div class="accordion-body">
+            <div class="accordion-inner">Instrueer studenten actief over data-ethiek vóórdat ze beginnen aan externe opdrachten (zoals voor ASML of lokale mkb-bedrijven). Leer ze werken met geanonimiseerde data en fictieve persona's om datalekken in AI-tools te voorkomen. Bespreek ook de NDA-verplichting en wat dat betekent voor het gebruik van AI tijdens een stage.</div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="subhead"><i class="ti ti-brain"></i> Achtergrond: het "popcornbrein"</div>
+      <div class="popcorn-card">
+        <div class="popcorn-head"><i class="ti ti-bolt"></i><h3>Effect van intensief AI- en schermgebruik op concentratie</h3></div>
+        <p>Naarmate studenten meer met AI werken, neemt het risico toe dat ze gewend raken aan onmiddellijke, kant-en-klare antwoorden. Het "popcornbrein" (term van onderzoeker David Levy) verwijst naar een brein dat door constante snelle prikkels moeite krijgt met diepe, langzame concentratie — precies de vaardigheid die bedrijfskundig redeneren vraagt.</p>
+        <p>Als docent kun je hierop inspelen door bewust ruimte te maken voor "traag" werk: bronnen volledig lezen, een case zonder tooling doordenken, mondeling laten verdedigen. Behandel concentratie als een expliciete leerdoel, niet als vanzelfsprekend. Zo blijft AI-geletterdheid in balans met denkvermogen.</p>
+        <p class="popcorn-source">Wil je dit met collega's bespreken? Zie het thema Ethiek &amp; Dialoog voor kant-en-klare gespreksvragen.</p>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ═══════════════════════ ZELFSCAN ═══════════════════════ -->
+  <div id="zelfscan" class="section">
+    <div class="container">
+
+      <div class="section-header">
+        <div class="tag-outline">Zelfscan voor docenten</div>
+        <h2>Zelfscan AI-geletterdheid</h2>
+        <p>Een korte scan (8 stellingen, ± 2 minuten) die in kaart brengt waar je staat rond AI in je onderwijs. Geen test met goed of fout — een momentopname die je laat zien waar ontwikkeling het meeste oplevert.</p>
+      </div>
+
+      <div class="scan-intro">
+        Deze scan meet bewust <strong>AI-geletterdheid</strong> (en niet digitale wijsheid in den brede): begrip, kritisch gebruik, didactiek en ethiek &amp; veiligheid. Door één duidelijk doel te kiezen, zijn de resultaten vergelijkbaar en bruikbaar voor het implementatieplan. Je antwoorden blijven in je browser en worden nergens opgeslagen.
+      </div>
+
+      <div id="scan-questions"></div>
+
+      <div class="scan-actions">
+        <button class="btn-primary" onclick="submitScan()"><i class="ti ti-circle-check" style="font-size:15px;"></i> Bekijk mijn resultaat</button>
+        <button class="btn-ghost" onclick="resetScan()">Opnieuw beginnen</button>
+        <span class="scan-warn" id="scan-warn" style="display:none;">Beantwoord eerst alle stellingen.</span>
+      </div>
+
+      <div class="scan-result" id="scan-result">
+        <div class="result-card">
+          <div class="result-level" id="result-level">Resultaat</div>
+          <div class="result-score"><span id="result-score">0</span><span>/100</span></div>
+          <div class="result-headline" id="result-headline"></div>
+          <div class="result-sub" id="result-sub"></div>
+        </div>
+
+        <div class="subhead"><i class="ti ti-chart-bar"></i> Jouw profiel per dimensie</div>
+        <div class="dim-bars" id="dim-bars"></div>
+
+        <div class="result-tips">
+          <div class="subhead"><i class="ti ti-bulb"></i> Aanbevolen volgende stappen</div>
+          <div id="tip-list"></div>
+        </div>
+
+        <div class="validate-box">
+          <i class="ti ti-message-2-question"></i>
+          <div><strong>Help ons de scan valideren.</strong> Vond je de stellingen duidelijk en herkenbaar? Wat miste je? Jouw feedback gebruiken we om de scan te verbeteren voordat we hem breder uitzetten binnen Bedrijfskunde. Geef je reactie door aan het projectteam (Guul, Dries &amp; Carli).</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ═══════════════════════ ETHIEK & DIALOOG ═══════════════════════ -->
+  <div id="ethiek" class="section">
+    <div class="container">
+
+      <div class="section-header">
+        <div class="tag-outline">Ethiek &amp; Dialoog</div>
+        <h2>Ethiek borgen terwijl AI-geletterdheid groeit</h2>
+        <p>Hoe meer we AI gebruiken, hoe belangrijker het wordt om er samen scherp op te blijven. Dit thema maakt ethiek een vast, terugkerend gesprek binnen de opleiding — niet iets eenmaligs.</p>
+      </div>
+
+      <div class="subhead"><i class="ti ti-calendar-repeat"></i> De halfjaarlijkse ethiekdialoog</div>
+      <div class="info-row">
+        <div class="info-tile">
+          <i class="ti ti-calendar-event"></i>
+          <div class="it-title">Twee keer per jaar</div>
+          <div class="it-desc">Plan vaste momenten in (bijv. begin van elk semester), zodat ethiek terugkeert en niet vrijblijvend blijft.</div>
+        </div>
+        <div class="info-tile">
+          <i class="ti ti-user-check"></i>
+          <div class="it-title">Eén eigenaar per sessie</div>
+          <div class="it-desc">Leg vast welke docent verantwoordelijk is voor de dialoog, zodat de afspraak geborgd is en iemand de regie heeft.</div>
+        </div>
+        <div class="info-tile">
+          <i class="ti ti-notes"></i>
+          <div class="it-title">Kort vastleggen</div>
+          <div class="it-desc">Noteer de belangrijkste afspraken, zodat je de volgende sessie kunt voortbouwen op wat er eerder is besloten.</div>
+        </div>
+      </div>
+
+      <div class="subhead"><i class="ti ti-messages"></i> Kant-en-klare gespreksvragen</div>
+      <p style="font-size:13.5px;color:var(--text-muted);line-height:1.65;margin-bottom:1rem;">Gebruik deze set om een dialoogsessie te leiden zonder zelf te hoeven voorbereiden. Bewust laagdrempelig — ook bedoeld voor collega's die (nog) weinig met AI doen.</p>
+
+      <div class="dialoog-card">
+        <div class="dialoog-num">1</div>
+        <div><div class="dialoog-q">Waar in mijn vak voegt AI echt waarde toe, en waar ondermijnt het juist het leerdoel?</div><div class="dialoog-hint">Maak het concreet per opdracht of toets.</div></div>
+      </div>
+      <div class="dialoog-card">
+        <div class="dialoog-num">2</div>
+        <div><div class="dialoog-q">Wat verwachten we precies van studenten qua transparantie over hun AI-gebruik?</div><div class="dialoog-hint">Denk aan een vaste "AI-verantwoording" bij inleveringen.</div></div>
+      </div>
+      <div class="dialoog-card">
+        <div class="dialoog-num">3</div>
+        <div><div class="dialoog-q">Beoordelen we het denkproces of vooral het eindproduct — en sluit onze toetsing daarop aan?</div><div class="dialoog-hint">AI maakt het eindproduct makkelijker; het proces wordt onderscheidend.</div></div>
+      </div>
+      <div class="dialoog-card">
+        <div class="dialoog-num">4</div>
+        <div><div class="dialoog-q">Wat doet intensief AI- en schermgebruik met de concentratie van onze studenten ("popcornbrein")?</div><div class="dialoog-hint">Welke ruimte maken we voor "traag", diep werk?</div></div>
+      </div>
+      <div class="dialoog-card">
+        <div class="dialoog-num">5</div>
+        <div><div class="dialoog-q">Welke data mogen studenten absoluut niet invoeren bij externe AI-tools, en weten zij dat ook?</div><div class="dialoog-hint">Koppel aan AVG en NDA bij stages en bedrijfscases.</div></div>
+      </div>
+      <div class="dialoog-card">
+        <div class="dialoog-num">6</div>
+        <div><div class="dialoog-q">Wat hebben wíj als docenten nodig om AI te durven accepteren en inzetten?</div><div class="dialoog-hint">Het is lastig om iets te omarmen waar je je minder zeker in voelt — benoem dat.</div></div>
+      </div>
+
+      <div class="subhead"><i class="ti ti-book"></i> Onderbouwing &amp; literatuur</div>
+      <div class="popcorn-card">
+        <div class="popcorn-head"><i class="ti ti-quote"></i><h3>Waarom ethiek meegroeit met AI-geletterdheid</h3></div>
+        <p>Naarmate AI-geletterdheid stijgt, verschuift de vraag van "kán ik dit met AI?" naar "hóórt dit?". Vaardigheid zonder reflectie vergroot juist het risico op kritiekloos overnemen. Daarom borgen we ethiek niet als losse module, maar als terugkerend gesprek dat meebeweegt met wat technisch mogelijk wordt.</p>
+        <p class="popcorn-source">Onderbouwing in uitwerking — o.a. David Levy (2011) over "popcorn brain". Vul aan met de bronnen uit jullie literatuuronderzoek (US14).</p>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ═══════════════════════ VEILIGHEID ═══════════════════════ -->
+  <div id="veiligheid" class="section">
+    <div class="container">
+
+      <div class="section-header">
+        <div class="tag-outline">Veiligheid &amp; Privacy</div>
+        <h2>Invoerrestricties: Wat mag je NOOIT in een AI-tool stoppen?</h2>
+        <p>Bescherm jezelf, je medestudenten en je opdracht­gever door bewust om te gaan met wat je invoert.</p>
+      </div>
+
+      <div class="warning-banner" role="alert">
+        <i class="ti ti-alert-triangle"></i>
+        <div>
+          <div class="warning-title">Vuistregel om te onthouden</div>
+          <div class="warning-text">Als je het niet op een openbaar prikbord zou hangen, hoort het ook <strong>niet</strong> in een AI-tool.</div>
+        </div>
+      </div>
+
+      <div class="grid-2x2">
+        <div class="restrict-card">
+          <i class="ti ti-id-badge-2 restrict-icon"></i>
+          <div class="restrict-title">Persoonsgegevens</div>
+          <div class="restrict-desc">Namen, BSN-nummers, adressen, e-mailadressen, telefoonnummers en andere identificerende informatie vallen onder de AVG.</div>
+        </div>
+        <div class="restrict-card">
+          <i class="ti ti-file-shredder restrict-icon"></i>
+          <div class="restrict-title">Vertrouwelijke bedrijfsdocumenten</div>
+          <div class="restrict-desc">Interne rapporten, financiële cijfers, klantdata of procesdata van je stagebedrijf horen nooit in een externe AI-tool.</div>
+        </div>
+        <div class="restrict-card">
+          <i class="ti ti-key restrict-icon"></i>
+          <div class="restrict-title">Inloggegevens &amp; geheimen</div>
+          <div class="restrict-desc">Wachtwoorden, API-sleutels, tokens of andere credentials zijn nooit bedoeld voor een AI-chatvenster.</div>
+        </div>
+        <div class="restrict-card">
+          <i class="ti ti-clipboard-x restrict-icon"></i>
+          <div class="restrict-title">Tentamen- of toetsmateriaal</div>
+          <div class="restrict-desc">Vragen, antwoorden of beoordelingscriteria mogen nooit worden ingevoerd — ook niet "voor het oefenen".</div>
+        </div>
+      </div>
+
+      <div class="links-title"><i class="ti ti-link"></i> Handige Links &amp; Zelftests</div>
+
+      <a class="link-card" href="https://www.autoriteitpersoonsgegevens.nl" target="_blank" rel="noopener">
+        <div class="link-icon"><i class="ti ti-building-bank"></i></div>
+        <div class="link-info">
+          <div class="link-title">Autoriteit Persoonsgegevens</div>
+          <div class="link-sub">Officiële AVG-informatie voor studenten en organisaties</div>
+        </div>
+        <i class="ti ti-external-link link-arrow"></i>
+      </a>
+
+      <a class="link-card" href="https://www.veiliginternetten.nl" target="_blank" rel="noopener">
+        <div class="link-icon"><i class="ti ti-shield-check"></i></div>
+        <div class="link-info">
+          <div class="link-title">Veilig Internetten</div>
+          <div class="link-sub">Tips en zelftests voor digitale veiligheid in het dagelijks leven</div>
+        </div>
+        <i class="ti ti-external-link link-arrow"></i>
+      </a>
+
+      <a class="link-card" href="https://www.plagiaatcheck.nl" target="_blank" rel="noopener">
+        <div class="link-icon"><i class="ti ti-certificate"></i></div>
+        <div class="link-info">
+          <div class="link-title">Plagiaat &amp; Bronvermelding</div>
+          <div class="link-sub">Leer correct citeren en verwijzen — ook bij AI-gebruik</div>
+        </div>
+        <i class="ti ti-external-link link-arrow"></i>
+      </a>
+
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <strong>DigiWijs Hub</strong> &nbsp;·&nbsp; Fontys Bedrijfskunde &nbsp;·&nbsp; AI-geletterdheid &amp; digitale veiligheid
+  </footer>
+
+</div>
+
+<script>
+  function showSection(id, btn) {
+    document.querySelectorAll('.section').forEach(function(s) { s.classList.remove('visible'); });
+    document.querySelectorAll('.nav-btn').forEach(function(n) { n.classList.remove('active'); });
+    document.getElementById(id).classList.add('visible');
+    if (btn) btn.classList.add('active');
+  }
+
+  function updateProgress() {
+    var boxes = document.querySelectorAll('#checklist input[type="checkbox"]');
+    var count = 0;
+    boxes.forEach(function(cb, i) {
+      var item = document.getElementById('ci-' + i);
+      if (cb.checked) { count++; item.classList.add('checked'); }
+      else { item.classList.remove('checked'); }
+    });
+    var pct = Math.round((count / 5) * 100);
+    document.getElementById('progress-bar').style.width = pct + '%';
+    document.getElementById('progress-label').textContent = count + ' / 5 afgevinkt';
+  }
+
+  var accOpen = -1;
+  function toggleAcc(idx) {
+    var btns = document.querySelectorAll('.accordion-btn');
+    var bodies = document.querySelectorAll('.accordion-body');
+    if (accOpen === idx) {
+      btns[idx].classList.remove('open');
+      btns[idx].setAttribute('aria-expanded', 'false');
+      bodies[idx].classList.remove('open');
+      accOpen = -1;
+    } else {
+      if (accOpen !== -1) {
+        btns[accOpen].classList.remove('open');
+        btns[accOpen].setAttribute('aria-expanded', 'false');
+        bodies[accOpen].classList.remove('open');
+      }
+      btns[idx].classList.add('open');
+      btns[idx].setAttribute('aria-expanded', 'true');
+      bodies[idx].classList.add('open');
+      accOpen = idx;
+    }
+  }
+
+  /* ── ZELFSCAN AI-GELETTERDHEID ── */
+  var scanDims = {
+    begrip:   'Begrip van AI',
+    kritisch: 'Kritisch gebruik',
+    didactiek:'Didactiek',
+    ethiek:   'Ethiek & veiligheid'
+  };
+
+  var scanQuestions = [
+    { dim:'begrip',    text:'Ik begrijp op hoofdlijnen hoe generatieve AI tot een antwoord komt — en waarom het soms onzin produceert.' },
+    { dim:'begrip',    text:'Ik kan uitleggen wat AI binnen mijn vak wél en niet betrouwbaar kan.' },
+    { dim:'kritisch',  text:'Ik controleer AI-output (cijfers, bronnen, claims) standaard voordat ik er iets mee doe.' },
+    { dim:'kritisch',  text:'Ik kan een prompt zo formuleren dat ik bruikbare output krijg voor een onderwijstaak.' },
+    { dim:'didactiek', text:'Ik weet hoe ik AI in mijn opdrachten kan inzetten zonder dat het leerdoel verdwijnt.' },
+    { dim:'didactiek', text:'Ik kan studenten begeleiden in verantwoord AI-gebruik en hun denkproces beoordelen.' },
+    { dim:'ethiek',    text:'Ik weet welke gegevens absoluut niet in een externe AI-tool mogen (AVG, NDA).' },
+    { dim:'ethiek',    text:'Ik voel me comfortabel om met collega\u2019s het gesprek over AI-ethiek te voeren.' }
+  ];
+
+  var scaleLabels = ['Oneens', 'Beetje', 'Eens', 'Helemaal'];
+  var scanAnswers = new Array(scanQuestions.length).fill(0);
+
+  var tipMap = {
+    begrip:   'Versterk je begrip van AI: lees een korte uitleg over hoe taalmodellen werken en waarom ze "hallucineren". Zie de pagina Docenten voor de basis per vak.',
+    kritisch: 'Oefen kritisch gebruik: vergelijk AI-output met een betrouwbare bron (CBS, KvK, vakliteratuur) en let op verzonnen verwijzingen.',
+    didactiek:'Werk aan didactiek: kijk bij Docenten naar de aanpak "proces > product" en laat studenten hun AI-gebruik mondeling verantwoorden.',
+    ethiek:   'Verdiep ethiek & veiligheid: bekijk de pagina Veiligheid voor de invoerrestricties en gebruik de gespreksvragen bij Ethiek & Dialoog.'
+  };
+
+  function renderScan() {
+    var html = '';
+    scanQuestions.forEach(function(q, i) {
+      html += '<div class="scan-q">';
+      html += '  <div class="scan-q-head"><div><div class="scan-q-num">Stelling ' + (i+1) + '</div>';
+      html += '  <div class="scan-q-text">' + q.text + '</div>';
+      html += '  <div class="scan-q-dim">' + scanDims[q.dim] + '</div></div></div>';
+      html += '  <div class="scan-scale">';
+      for (var s = 1; s <= 4; s++) {
+        html += '<button type="button" class="scan-opt" data-q="' + i + '" data-v="' + s + '" onclick="pickScan(' + i + ',' + s + ')">';
+        html += '<span class="scan-opt-score">' + s + '</span>' + scaleLabels[s-1] + '</button>';
+      }
+      html += '  </div>';
+      html += '</div>';
+    });
+    document.getElementById('scan-questions').innerHTML = html;
+  }
+
+  function pickScan(q, v) {
+    scanAnswers[q] = v;
+    document.querySelectorAll('.scan-opt[data-q="' + q + '"]').forEach(function(b) {
+      b.classList.toggle('selected', parseInt(b.getAttribute('data-v'), 10) === v);
+    });
+    document.getElementById('scan-warn').style.display = 'none';
+  }
+
+  function submitScan() {
+    if (scanAnswers.indexOf(0) !== -1) {
+      document.getElementById('scan-warn').style.display = 'inline';
+      return;
+    }
+    var total = scanAnswers.reduce(function(a, b) { return a + b; }, 0);
+    var pct = Math.round((total - scanQuestions.length) / (scanQuestions.length * 3) * 100);
+
+    var dimSum = {}, dimCount = {};
+    scanQuestions.forEach(function(q, i) {
+      dimSum[q.dim] = (dimSum[q.dim] || 0) + scanAnswers[i];
+      dimCount[q.dim] = (dimCount[q.dim] || 0) + 1;
+    });
+
+    var level, headline, sub;
+    if (pct < 40) {
+      level = 'Niveau: Starter';
+      headline = 'Je staat aan het begin — en dat is prima.';
+      sub = 'Je hebt nog weinig houvast bij AI in je onderwijs. Begin klein: lees de basis bij Docenten en doe één gesprek mee bij Ethiek & Dialoog.';
+    } else if (pct < 65) {
+      level = 'Niveau: Verkenner';
+      headline = 'Je bent aan het verkennen.';
+      sub = 'Je hebt een basis en wilt gerichter worden. Versterk vooral de dimensies die hieronder lager scoren.';
+    } else if (pct < 85) {
+      level = 'Niveau: Gevorderd';
+      headline = 'Je hebt een stevige basis.';
+      sub = 'Je zet AI bewust in. Met wat verdieping op je laagste dimensie til je het naar een hoger niveau — en kun je collega\u2019s meenemen.';
+    } else {
+      level = 'Niveau: Koploper';
+      headline = 'Je bent een koploper.';
+      sub = 'Je beheerst AI-geletterdheid breed. Overweeg om een ethiekdialoog te leiden of collega\u2019s die nog twijfelen op weg te helpen.';
+    }
+
+    document.getElementById('result-level').textContent = level;
+    document.getElementById('result-score').textContent = pct;
+    document.getElementById('result-headline').textContent = headline;
+    document.getElementById('result-sub').textContent = sub;
+
+    var barsHtml = '';
+    var dimPct = {};
+    Object.keys(scanDims).forEach(function(k) {
+      var dp = Math.round((dimSum[k] - dimCount[k]) / (dimCount[k] * 3) * 100);
+      dimPct[k] = dp;
+      barsHtml += '<div class="dim-bar"><div class="dim-bar-head"><span class="dim-bar-name">' + scanDims[k] + '</span><span class="dim-bar-val">' + dp + '%</span></div>';
+      barsHtml += '<div class="dim-track"><div class="dim-fill" style="width:0%" data-target="' + dp + '"></div></div></div>';
+    });
+    document.getElementById('dim-bars').innerHTML = barsHtml;
+
+    var weak = Object.keys(scanDims).filter(function(k) { return dimPct[k] < 67; });
+    weak.sort(function(a, b) { return dimPct[a] - dimPct[b]; });
+    if (weak.length === 0) {
+      var lowest = Object.keys(scanDims).sort(function(a, b) { return dimPct[a] - dimPct[b]; })[0];
+      weak = [lowest];
+    }
+    var tipsHtml = '';
+    weak.forEach(function(k) {
+      tipsHtml += '<div class="tip-item"><i class="ti ti-arrow-right"></i><span>' + tipMap[k] + '</span></div>';
+    });
+    document.getElementById('tip-list').innerHTML = tipsHtml;
+
+    var result = document.getElementById('scan-result');
+    result.classList.add('visible');
+    result.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    setTimeout(function() {
+      document.querySelectorAll('#dim-bars .dim-fill').forEach(function(f) {
+        f.style.width = f.getAttribute('data-target') + '%';
+      });
+    }, 150);
+  }
+
+  function resetScan() {
+    scanAnswers = new Array(scanQuestions.length).fill(0);
+    document.querySelectorAll('.scan-opt.selected').forEach(function(b) { b.classList.remove('selected'); });
+    document.getElementById('scan-result').classList.remove('visible');
+    document.getElementById('scan-warn').style.display = 'none';
+    document.getElementById('zelfscan').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  renderScan();
+</script>
+
+</body>
+</html>
